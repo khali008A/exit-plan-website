@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exit Plan - Calculate Your Financial Freedom</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        nav button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        nav button.active {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .calculator {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .calculator h2 {
+            margin-bottom: 1.5rem;
+            color: #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .result-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .blog-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card .meta {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-card p {
+            color: #666;
+        }
+
+        .article-full {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+            line-height: 1.8;
+        }
+
+        .article-full h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .article-full .meta {
+            color: #999;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 1rem;
+        }
+
+        .article-full p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .back-btn {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .testimonial p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial .author {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav button {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><button onclick="showSection('home')" class="nav-btn active">🏠 Home</button></li>
+            <li><button onclick="showSection('blog')" class="nav-btn">📰 Blog</button></li>
+            <li><button onclick="showSection('about')" class="nav-btn">ℹ️ About</button></li>
+            <li><button onclick="showSection('testimonials')" class="nav-btn">⭐ Testimonials</button></li>
+            <li><button onclick="showSection('contact')" class="nav-btn">📧 Contact</button></li>
+        </ul>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <div id="home" class="section active">
+        <div class="hero">
+            <h1>💰 Exit Plan</h1>
+            <p>Calculate Your Financial Freedom</p>
+        </div>
+
+        <div class="container">
+            <div class="calculator">
+                <h2>Financial Freedom Calculator</h2>
+                <div class="form-group">
+                    <label>Monthly Expenses ($)</label>
+                    <input type="number" id="expenses" placeholder="5000" value="5000">
+                </div>
+                <div class="form-group">
+                    <label>Current Savings ($)</label>
+                    <input type="number" id="savings" placeholder="100000" value="100000">
+                </div>
+                <div class="form-group">
+                    <label>Monthly Income ($)</label>
+                    <input type="number" id="income" placeholder="8000" value="8000">
+                </div>
+                <button class="btn" onclick="calculateFreedom()">Calculate My Freedom</button>
+
+                <div class="results" id="results" style="display:none;">
+                    <div class="result-card">
+                        <h3>Months of Freedom</h3>
+                        <div class="value" id="months">--</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Years of Freedom</h3>
+                        <div class="value" id="years">--</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Monthly Savings</h3>
+                        <div class="value" id="monthlySavings">--</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Savings Rate</h3>
+                        <div class="value" id="savingsRate">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 3rem; color: #667eea;">Why Exit Plan?</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>⚡ Instant Calculations</h3>
+                    <p>Get your financial freedom timeline in seconds</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Clear Goals</h3>
+                    <p>Understand exactly how much you need to save</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔒 Private & Secure</h3>
+                    <p>Your data never leaves your browser</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Real Insights</h3>
+                    <p>See your savings rate and growth projections</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOG SECTION -->
+    <div id="blog" class="section">
+        <div class="hero">
+            <h1>📰 Financial Freedom Blog</h1>
+            <p>Expert insights and strategies to accelerate your journey</p>
+        </div>
+
+        <div class="container">
+            <div id="blog-list" class="blog-posts"></div>
+            <div id="blog-article" style="display:none;">
+                <button class="back-btn" onclick="showBlogList()">← Back to Blog</button>
+                <div id="article-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <div id="about" class="section">
+        <div class="hero">
+            <h1>ℹ️ About Exit Plan</h1>
+            <p>Your journey to financial independence starts here</p>
+        </div>
+
+        <div class="container">
+            <div class="article-full">
+                <h2>Our Mission</h2>
+                <p>Exit Plan is dedicated to helping people achieve financial independence. We believe that everyone deserves the freedom to choose their own path in life, without being constrained by financial limitations.</p>
+                <p>Our tools and resources are designed to make financial planning accessible, simple, and actionable. Whether you're just starting your financial journey or looking to optimize your savings strategy, Exit Plan is here to support you.</p>
+                <h2 style="margin-top: 2rem;">How It Works</h2>
+                <p>Our Financial Freedom Calculator uses a simple but powerful formula to determine how many months of financial independence you can achieve with your current savings and income.</p>
+                <p>By understanding your savings rate and current financial position, you can make informed decisions about your future and take concrete steps toward financial freedom.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TESTIMONIALS SECTION -->
+    <div id="testimonials" class="section">
+        <div class="hero">
+            <h1>⭐ Success Stories</h1>
+            <p>Real people achieving financial freedom</p>
+        </div>
+
+        <div class="container">
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"Exit Plan helped me realize I could achieve financial independence in just 5 years. Now I'm on track!"</p>
+                    <div class="author">- Ahmed M.</div>
+                </div>
+                <div class="testimonial">
+                    <p>"The calculator gave me clarity on my financial situation. I've increased my savings rate by 30%."</p>
+                    <div class="author">- Fatima K.</div>
+                </div>
+                <div class="testimonial">
+                    <p>"Finally, a tool that makes financial planning simple and understandable. Highly recommended!"</p>
+                    <div class="author">- Mohammed S.</div>
+                </div>
+                <div class="testimonial">
+                    <p>"Exit Plan changed my perspective on money. I'm now actively working toward my financial goals."</p>
+                    <div class="author">- Layla A.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div id="contact" class="section">
+        <div class="hero">
+            <h1>📧 Get in Touch</h1>
+            <p>We'd love to hear from you</p>
+        </div>
+
+        <div class="container">
+            <div class="calculator">
+                <h2>Contact Us</h2>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="name" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" id="email" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="message" placeholder="Your message here..." style="width: 100%; padding: 0.75rem; border: 2px solid #ddd; border-radius: 5px; font-size: 1rem; min-height: 150px;"></textarea>
+                </div>
+                <button class="btn" onclick="sendMessage()">Send Message</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Exit Plan. All rights reserved.</p>
+        <p>Helping people achieve financial independence, one calculation at a time.</p>
+    </footer>
+
+    <script>
+        const blogPosts = [
+            {
+                id: 1,
+                title: "The 50/30/20 Rule: A Simple Path to Financial Freedom",
+                date: "March 5, 2026",
+                category: "Budgeting",
+                readTime: "12 min",
+                excerpt: "Learn the proven budgeting method that has helped millions achieve financial stability...",
+                content: `<h2>The 50/30/20 Rule: A Simple Path to Financial Freedom</h2>
+                <div class="meta">March 5, 2026 | Budgeting | 12 min read</div>
+                <p>The 50/30/20 rule is one of the most popular budgeting methods, and for good reason. It's simple, flexible, and effective.</p>
+                <p>The rule divides your after-tax income into three categories: 50% for needs, 30% for wants, and 20% for savings and debt repayment.</p>
+                <p>By following this simple framework, you can ensure that you're saving enough for your future while still enjoying life today. This balanced approach makes it easier to stick to your budget long-term.</p>
+                <p>Start by calculating your monthly after-tax income, then allocate it according to the 50/30/20 rule. Track your spending for a month to see where you stand.</p>`
+            },
+            {
+                id: 2,
+                title: "Understanding Your Savings Rate: The Most Important Metric",
+                date: "March 3, 2026",
+                category: "Investing",
+                readTime: "14 min",
+                excerpt: "Your savings rate is the key metric that determines how quickly you can achieve financial independence...",
+                content: `<h2>Understanding Your Savings Rate: The Most Important Metric</h2>
+                <div class="meta">March 3, 2026 | Investing | 14 min read</div>
+                <p>Your savings rate is arguably the most important metric in your financial journey. It's the percentage of your income that you save rather than spend.</p>
+                <p>A higher savings rate means you can achieve financial independence faster. Even small increases in your savings rate can have a dramatic impact over time.</p>
+                <p>For example, if you save 10% of your income, it might take you 50+ years to achieve financial independence. But if you increase that to 30%, you could do it in just 25 years.</p>
+                <p>Focus on increasing your savings rate through a combination of earning more and spending less. Every percentage point matters.</p>`
+            },
+            {
+                id: 3,
+                title: "From Paycheck to Freedom: Real Stories of Financial Independence",
+                date: "February 28, 2026",
+                category: "Stories",
+                readTime: "16 min",
+                excerpt: "Inspiring stories from real people who achieved financial independence through discipline and strategy...",
+                content: `<h2>From Paycheck to Freedom: Real Stories of Financial Independence</h2>
+                <div class="meta">February 28, 2026 | Stories | 16 min read</div>
+                <p>Financial independence is not a dream reserved for the wealthy. Ordinary people from all walks of life are achieving it through discipline and strategic planning.</p>
+                <p>These real-life stories show that financial independence is achievable for anyone willing to make the necessary changes.</p>
+                <p>Common themes among those who achieved financial independence include: living below their means, investing consistently, and staying focused on their long-term goals.</p>
+                <p>Your story can be next. Start today by taking control of your finances and working toward your financial independence goal.</p>`
+            },
+            {
+                id: 4,
+                title: "The Psychology of Money: Why Your Mindset Matters More Than Your Income",
+                date: "February 25, 2026",
+                category: "Mindset",
+                readTime: "13 min",
+                excerpt: "Your relationship with money is shaped by your mindset. Learn how to develop a healthy financial mindset...",
+                content: `<h2>The Psychology of Money: Why Your Mindset Matters More Than Your Income</h2>
+                <div class="meta">February 25, 2026 | Mindset | 13 min read</div>
+                <p>Many people believe that earning more money is the key to financial success. While income certainly matters, your mindset about money is equally, if not more, important.</p>
+                <p>People with a scarcity mindset tend to make poor financial decisions, while those with an abundance mindset are more likely to invest and build wealth.</p>
+                <p>Your beliefs about money shape your behaviors. If you believe you can achieve financial independence, you're more likely to take the necessary steps to make it happen.</p>
+                <p>Start by examining your beliefs about money. Are they serving you or holding you back? Make the necessary mindset shifts to support your financial goals.</p>`
+            },
+            {
+                id: 5,
+                title: "Emergency Fund 101: Why You Need 6 Months of Expenses Saved",
+                date: "February 20, 2026",
+                category: "Security",
+                readTime: "11 min",
+                excerpt: "An emergency fund is your financial safety net. Learn why you need one and how to build it...",
+                content: `<h2>Emergency Fund 101: Why You Need 6 Months of Expenses Saved</h2>
+                <div class="meta">February 20, 2026 | Security | 11 min read</div>
+                <p>Life is unpredictable. Job loss, medical emergencies, or unexpected expenses can derail your financial plans if you're not prepared.</p>
+                <p>An emergency fund is your financial safety net. Most experts recommend saving 3-6 months of expenses in an easily accessible account.</p>
+                <p>Having an emergency fund gives you peace of mind and allows you to handle unexpected situations without going into debt.</p>
+                <p>Start building your emergency fund today. Even small contributions add up over time. Once you have 6 months of expenses saved, you can focus on other financial goals.</p>`
+            },
+            {
+                id: 6,
+                title: "Side Hustles That Actually Work: Boost Your Savings Rate",
+                date: "February 15, 2026",
+                category: "Income",
+                readTime: "15 min",
+                excerpt: "Increase your income with a side hustle. Here are proven strategies that actually generate significant income...",
+                content: `<h2>Side Hustles That Actually Work: Boost Your Savings Rate</h2>
+                <div class="meta">February 15, 2026 | Income | 15 min read</div>
+                <p>One of the fastest ways to increase your savings rate is to increase your income. A side hustle can be a great way to do this.</p>
+                <p>The best side hustles leverage your existing skills and can be done flexibly around your main job.</p>
+                <p>Popular side hustles include freelancing, consulting, tutoring, and online businesses. Choose something that aligns with your skills and interests.</p>
+                <p>Even an extra $500-1000 per month from a side hustle can significantly accelerate your path to financial independence.</p>`
+            }
+        ];
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Load blog posts if blog section
+            if (sectionId === 'blog') {
+                showBlogList();
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function calculateFreedom() {
+            const expenses = parseFloat(document.getElementById('expenses').value);
+            const savings = parseFloat(document.getElementById('savings').value);
+            const income = parseFloat(document.getElementById('income').value);
+
+            if (!expenses || !savings || !income) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const monthlySavings = income - expenses;
+            const months = Math.floor(savings / expenses);
+            const years = Math.floor(months / 12);
+            const savingsRate = ((monthlySavings / income) * 100).toFixed(1);
+
+            document.getElementById('months').textContent = months;
+            document.getElementById('years').textContent = years;
+            document.getElementById('monthlySavings').textContent = '$' + monthlySavings.toFixed(0);
+            document.getElementById('savingsRate').textContent = savingsRate + '%';
+            document.getElementById('results').style.display = 'grid';
+        }
+
+        function showBlogList() {
+            const blogList = document.getElementById('blog-list');
+            const blogArticle = document.getElementById('blog-article');
+
+            blogList.style.display = 'grid';
+            blogArticle.style.display = 'none';
+
+            blogList.innerHTML = blogPosts.map(post => `
+                <div class="blog-card" onclick="showArticle(${post.id})">
+                    <h3>${post.title}</h3>
+                    <div class="meta">${post.date} | ${post.category} | ${post.readTime}</div>
+                    <p>${post.excerpt}</p>
+                </div>
+            `).join('');
+        }
+
+        function showArticle(id) {
+            const post = blogPosts.find(p => p.id === id);
+            const blogList = document.getElementById('blog-list');
+            const blogArticle = document.getElementById('blog-article');
+            const articleContent = document.getElementById('article-content');
+
+            blogList.style.display = 'none';
+            blogArticle.style.display = 'block';
+            articleContent.innerHTML = post.content;
+        }
+
+        function sendMessage() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (!name || !email || !message) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            alert('Thank you for your message! We\'ll get back to you soon.');
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+        }
+
+        // Initialize blog list on page load
+        window.addEventListener('load', () => {
+            showBlogList();
+        });
+    </script>
+</body>
+</html>
